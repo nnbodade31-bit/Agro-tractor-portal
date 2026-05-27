@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ tractor.name }}{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <h2 class="form-title">Book {{ tractor.name }}</h2>
+    
+    <div style="background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid var(--primary-color);">
+        <p><strong>Rate:</strong> ₹{{ tractor.price_per_hour }}/hr | ₹{{ tractor.full_price }}/day (8hrs+)</p>
+    </div>
+
+    <form action="{{ url_for('book_tractor', tractor_id=tractor.id) }}" method="POST">
+        <div class="form-group">
+            <label for="date" class="form-label">Booking Date</label>
+            <input type="date" id="date" name="date" class="form-control" required min="{{ datetime }}">
+        </div>
+        <div class="form-group">
+            <label for="duration" class="form-label">Duration (in hours)</label>
+            <input type="number" id="duration" name="duration" class="form-control" required min="1" max="72">
+            <small style="color: #666; margin-top: 0.5rem; display: block;">Minimum 1 hour. Select 8 or more for daily rate.</small>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-3" style="font-size: 1.1rem;">Confirm Booking</button>
+    </form>
+</div>
+
+<script>
+    // Set min date to today
+    document.addEventListener('DOMContentLoaded', function() {
+        var today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+    });
+</script>
+{% endblock %}

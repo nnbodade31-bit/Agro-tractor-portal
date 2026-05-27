@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Buy {{ tractor.name }}{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <h2 class="form-title">Purchase {{ tractor.name }}</h2>
+    
+    <div style="background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid var(--secondary-color);">
+        <p><strong>Outright Purchase Price:</strong> ₹{{ '{:,.2f}'.format(purchase_price) }}</p>
+    </div>
+
+    <form action="{{ url_for('buy_tractor', tractor_id=tractor.id) }}" method="POST">
+        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Delivery Details</h3>
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="delivery_address" class="form-label">Full Address</label>
+            <textarea id="delivery_address" name="delivery_address" class="form-control" rows="3" placeholder="Village, Post Office, District, PIN code" required></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="landmark" class="form-label">Landmark</label>
+            <input type="text" id="landmark" name="landmark" class="form-control" placeholder="e.g. Near Government School, Temple, or Main Road" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+            <label for="mobile_number" class="form-label">Mobile Number</label>
+            <input type="text" id="mobile_number" name="mobile_number" class="form-control" placeholder="Delivery agents usually call this number" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+            <label style="font-weight: 600; display: block; margin-bottom: 1rem;">Select Payment Method:</label>
+            
+            <div style="margin-bottom: 0.5rem;">
+                <input type="radio" id="online" name="payment_method" value="online" checked onchange="toggleUPI()">
+                <label for="online">Credit/Debit Card / Net Banking (Online)</label>
+            </div>
+            
+            <div style="margin-bottom: 0.5rem;">
+                <input type="radio" id="upi" name="payment_method" value="upi" onchange="toggleUPI()">
+                <label for="upi">UPI ID</label>
+            </div>
+            
+            <div id="upi_container" style="display: none; margin-left: 1.5rem; margin-bottom: 1rem;">
+                <input type="text" name="upi_id" placeholder="Enter your UPI ID (e.g. name@bank)" class="form-control">
+            </div>
+
+            <div style="margin-bottom: 0.5rem;">
+                <input type="radio" id="cod" name="payment_method" value="cod" onchange="toggleUPI()">
+                <label for="cod">Cash on Delivery (COD)</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" style="font-size: 1.1rem; background-color: var(--secondary-color);">Confirm Purchase</button>
+        <a href="{{ url_for('tractor_detail', id=tractor.id) }}" class="btn btn-outline w-100 mt-3 text-center" style="display: block;">Cancel</a>
+    </form>
+</div>
+
+<script>
+function toggleUPI() {
+    var upiRadio = document.getElementById("upi");
+    var upiContainer = document.getElementById("upi_container");
+    if (upiRadio.checked) {
+        upiContainer.style.display = "block";
+    } else {
+        upiContainer.style.display = "none";
+    }
+}
+</script>
+</div>
+{% endblock %}

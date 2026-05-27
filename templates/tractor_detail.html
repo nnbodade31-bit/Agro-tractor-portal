@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ tractor.name }}{% endblock %}
+
+{% block content %}
+<div class="detail-layout">
+    <div>
+        <img src="{{ url_for('static', filename='images/' ~ tractor.image) }}" class="detail-image" alt="{{ tractor.name }}">
+    </div>
+    <div class="detail-info">
+        <h1>{{ tractor.name }}</h1>
+        <span class="badge">{{ tractor.type }}</span>
+        
+        <div class="detail-price" style="margin-bottom: 2rem;">
+            <span style="font-size: 1.2rem; color: #666; font-weight: normal; display: block; margin-bottom: 0.5rem;">Purchase Price</span>
+            ₹{{ '{:,.2f}'.format(tractor.full_price * 100) }}
+        </div>
+        
+        <div class="detail-description">
+            <h3>Description</h3>
+            <p>{{ tractor.description }}</p>
+        </div>
+        
+        <div class="detail-features">
+            <h3>Key Features</h3>
+            <p><i class="fas fa-check-circle" style="color: var(--primary-light);"></i> {{ tractor.features }}</p>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <a href="{{ url_for('buy_tractor', tractor_id=tractor.id) }}" class="btn btn-primary w-100 text-center" style="font-size: 1.2rem; padding: 1rem 2rem; background-color: var(--secondary-color);">Buy Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

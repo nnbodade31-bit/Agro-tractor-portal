@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}All Tractors{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Available Tractors</h2>
+
+<div class="grid">
+    {% for tractor in tractors %}
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/' ~ tractor.image) }}" class="card-img-top" alt="{{ tractor.name }}">
+        <div class="card-body">
+            <h3 class="card-title">{{ tractor.name }}</h3>
+            <span class="badge">{{ tractor.type }}</span>
+            <p class="card-text">{{ tractor.description[:80] }}...</p>
+            <span class="price-tag">₹{{ '{:,.2f}'.format(tractor.full_price * 100) }}</span>
+            <a href="{{ url_for('tractor_detail', id=tractor.id) }}" class="btn btn-outline w-100 text-center">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

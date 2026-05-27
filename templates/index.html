@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Buy the Best Tractors for Your Farm</h1>
+    <p>Purchase high-quality, reliable tractors for all your agricultural needs. Easy checkout, affordable prices.</p>
+    <a href="{{ url_for('tractors') }}" class="btn btn-primary">Browse Tractors</a>
+</div>
+
+<h2 class="section-title">Featured Tractors</h2>
+
+<div class="grid">
+    {% for tractor in tractors %}
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/' ~ tractor.image) }}" class="card-img-top" alt="{{ tractor.name }}">
+        <div class="card-body">
+            <h3 class="card-title">{{ tractor.name }}</h3>
+            <span class="badge">{{ tractor.type }}</span>
+            <p class="card-text">{{ tractor.description[:80] }}...</p>
+            <span class="price-tag">₹{{ '{:,.2f}'.format(tractor.full_price * 100) }}</span>
+            <a href="{{ url_for('tractor_detail', id=tractor.id) }}" class="btn btn-outline w-100 text-center">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
